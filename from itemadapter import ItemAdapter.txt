@@ -1,0 +1,41 @@
+from itemadapter import ItemAdapter
+
+# yourproject/pipelines.py
+from pymongo import MongoClient
+from urllib.parse import quote_plus
+import certifi
+
+class MongoDBPipeline:
+    # def __init__(self, mongo_uri, mongo_db, mongo_collection):
+    #     self.mongo_uri = mongo_uri
+    #     self.mongo_db = mongo_db
+    #     self.mongo_collection = mongo_collection
+
+    # @classmethod
+    # def from_crawler(cls, crawler):
+    #     return cls(
+    #         mongo_uri=crawler.settings.get('MONGODB_URI'),
+    #         mongo_db=crawler.settings.get('MONGODB_DATABASE', 'scrapy_db'),
+    #         mongo_collection=crawler.settings.get('MONGODB_COLLECTION', 'scrapy_collection')
+    #     
+
+    def open_spider(self, spider):
+        username = quote_plus("nid")
+        password = quote_plus("BubbLE@123")
+        mongo_uri = f"mongodb+srv://{username}:{password}@scrape.rs54b.mongodb.net/?retryWrites=true&w=majority&appName=scrape"
+        self.client = MongoClient(mongo_uri,tlsCAFile=certifi.where())
+        self.db = self.client["Scrapy"]
+        self.collection = self.db["pharmeasy"]
+
+    def close_spider(self, spider):
+        self.client.close()
+
+    def process_item(self, item, spider):
+        self.collection.insert_one(dict(item))
+        return item
+
+
+
+class ScrapyProjectPipeline:
+    def process_item(self, item, spider):
+        return item

@@ -1,0 +1,193 @@
+What is Android?
+Android is an open-source operating system developed by Google for mobile devices, based on the Linux kernel. It supports app development in Java, Kotlin, and C++.
+
+What is the Google Android SDK?
+The Android Software Development Kit (SDK) provides tools, libraries, emulators, and documentation necessary for developing Android applications.
+
+What is the Android Architecture?
+Android architecture comprises:
+
+Linux Kernel: Manages device hardware.
+Native Libraries: Includes libraries like WebKit and OpenGL.
+Android Runtime: Dalvik/ART for app execution.
+Application Framework: Manages app components.
+Applications: User-facing apps.
+Describe the Android Framework.
+The Android Framework provides APIs to developers, enabling interaction with hardware and the OS. Examples include location, resource management, and activity management.
+
+Development Tools & Components
+What is AAPT?
+Android Asset Packaging Tool (AAPT) is used for packaging APK files, handling resources, and compiling XML files.
+
+What is the importance of having an emulator?
+An emulator mimics an Android device, allowing developers to test apps without needing physical hardware.
+
+What is the use of an activityCreator?
+It was a tool to create skeleton files for Android apps, replaced by Android Studio's project creation features.
+
+Describe Activities.
+Activities represent a single user interface screen, handling user interactions in an Android app.
+
+What are Intents?
+Intents enable communication between Android components (e.g., launching activities or services).
+
+Differentiate Activities from Services.
+
+Activity: User-focused and tied to a UI.
+Service: Runs in the background without a UI.
+What items are important in every Android project?
+
+AndroidManifest.xml
+Source code (.java, .kt)
+Resource files (layouts, strings, drawables)
+Gradle configuration files.
+What is the importance of XML-based layouts?
+XML separates UI design from logic, ensuring clarity and maintainability.
+
+What are containers?
+Containers hold child views and organize them (e.g., LinearLayout, RelativeLayout).
+
+What is Orientation?
+Orientation refers to the device's screen alignment, either portrait or landscape.
+
+What is the importance of Android in the mobile market?
+Android dominates the market with its flexibility, affordability, and vast app ecosystem.
+
+What are some disadvantages of Android?
+
+Fragmentation
+Security vulnerabilities
+High battery usage.
+Advanced Concepts
+What is adb?
+Android Debug Bridge (adb) is a command-line tool for debugging and managing Android devices.
+
+What are the four essential states of an activity?
+
+Active (Running)
+Paused
+Stopped
+Destroyed.
+What is ANR?
+Application Not Responding (ANR) occurs when an app fails to respond to user input within 5 seconds.
+
+Which elements can occur only once and must be present?
+<manifest>, <application>, and at least one <activity> in AndroidManifest.xml.
+
+How are escape characters used as attributes?
+Escape characters (&amp;, &lt;, &gt;) are used to encode reserved symbols.
+
+What is the importance of setting permissions?
+Permissions protect user data and ensure that apps access only approved features.
+
+What is the function of an intent filter?
+Intent filters define the types of intents an activity or service can handle.
+
+Enumerate the three key loops when monitoring an activity.
+
+Activity lifecycle callbacks
+Main event loop
+Rendering loop.
+When is the onStop() method invoked?
+When an activity is no longer visible to the user.
+
+Performance & Resources
+Do other qualifiers take precedence over locale?
+Yes, qualifiers like screen size or orientation may take precedence.
+
+What are the different states of a process?
+
+Foreground
+Visible
+Background
+Empty.
+How can the ANR be prevented?
+
+Avoid long operations on the main thread.
+Use background threads or AsyncTask.
+What role does Dalvik play?
+Dalvik (replaced by ART) executes Android apps using a virtual machine optimized for mobile.
+
+What is AndroidManifest.xml?
+It declares app components, permissions, and metadata required for Android apps.
+
+Services & Resources
+How to set up an Android-powered device for app development?
+
+Enable Developer Options and USB Debugging.
+Install the necessary USB driver.
+Connect the device to your development machine.
+Steps for creating a bounded service via AIDL:
+
+Define the interface.
+Implement the interface in a service.
+Expose the interface to clients.
+What is the importance of Default Resources?
+Default resources ensure app functionality even when specific resources are unavailable.
+
+Which resource takes precedence?
+The most specific qualifier (e.g., locale, screen size).
+
+When does ANR occur?
+When the UI thread is blocked for more than 5 seconds.
+
+What is AIDL?
+Android Interface Definition Language facilitates inter-process communication.
+
+What data types are supported by AIDL?
+
+Primitive types
+String
+List
+Map
+Custom Parcelable objects.
+UI Components
+What is a Fragment?
+A reusable portion of UI in an activity, supporting dynamic layouts.
+Lifecycle: onAttach(), onCreate(), onCreateView(), etc.
+Types: Dynamic, Static.
+
+What is a visible activity?
+An activity partially obscured by another, still visible to the user.
+
+When to kill a foreground activity?
+Only when system resources are critically low.
+
+Can you add a fragment without a UI?
+Yes, for background tasks (e.g., FragmentManager).
+
+How to remove icons/widgets from the home screen?
+Long-press and drag them to the remove option.
+
+Miscellaneous
+Core components of Android architecture:
+
+Activities
+Services
+Content Providers
+Broadcast Receivers.
+What composes a typical Android project?
+
+Code files
+Resource files
+AndroidManifest.xml.
+What is a Sticky Intent?
+An intent that stays active after broadcasting.
+
+Do all phones support the latest Android OS?
+No, due to hardware and manufacturer limitations.
+
+What is an Action?
+An operation an intent performs (e.g., ACTION_VIEW).
+
+Difference between bitmap and nine-patch images?
+
+Bitmap: Fixed size.
+Nine-patch: Stretchable with scalable areas.
+What language is supported for development?
+Java, Kotlin, and C++.
+
+Why are Fragments required?
+They enable modular UI design, improving reuse and responsiveness.
+Lifecycle: Similar to activities.
+Types: Dynamic, Static.

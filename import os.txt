@@ -1,0 +1,77 @@
+import os
+from flask import Flask,render_template,request,jsonify
+import google.generativeai as genai
+from dotenv import load_dotenv
+load_dotenv()
+
+
+
+app=Flask(__name__)
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+if not GEMINI_API_KEY:
+    raise ValueError("No Gemini API key found in environment variables")
+
+genai.configure(
+    api_key=GEMINI_API_KEY,
+    transport="rest",
+    client_options={"api_endpoint": "generativelanguage.googleapis.com"}
+)
+model = genai.GenerativeModel('gemini-1.0-pro')
+
+# print("\n=== TESTING GEMINI CONNECTION ===")
+# try:
+#     test_response = model.generate_content("Hello in 3 words")
+#     print("Success! Response:", test_response.text)
+# except Exception as e:
+#     print("Connection failed:", str(e))
+
+# genai.configure(api_key=GEMINI_API_KEY)
+# model = genai.GenerativeModel('gemini-1.0-pro')
+
+def generate_recipes(ingredients):
+    prompt = f"""
+    Generate 2-3 detailed recipes using primarily these ingredients: {', '.join(ingredients)}.
+    For each recipe, provide:
+    1. Name (🌟 Creative title)
+    2. Prep Time / Cook Time
+    3. Serving Size
+    4. Ingredients (bullet points)
+    5. Step-by-Step Instructions (numbered)
+    6. Tips/Variations
+
+    Format in clear markdown with ## headings. If ingredients are insufficient, 
+    suggest 1-2 affordable additions.
+    """
+
+    try:
+        response = model.generate_content(prompt)
+        return response.text
+    except Exception as e:
+        return f"Error generating recipes: {str(e)}"
+
+@app.route("/", methods=['GET','POST'])
+def index():
+     if request.method == 'POST':
+        ingredients = request.form.get('ingredients')
+        if not ingredients:
+            return render_template('index.html', error="Please enter at least one ingredient")  
+        ingredient_list = [i.strip() for i in ingredients.split(',') if i.strip()]
+        recipes = generate_recipes(ingredient_list)
+        return render_template('index.html', recipes=recipes, ingredients=ingredients)
+     
+     return render_template('index.html')
+
+@app.route('/api/generate', methods=['POST'])
+def api_generate():
+    data = request.get_json()
+    if not data or 'ingredients' not in data:
+        return jsonify({'error': 'Please provide ingredients'}), 400
+    
+    ingredient_list = [i.strip() for i in data['ingredients'].split(',') if i.strip()]
+    recipes = generate_recipes(ingredient_list)
+    return jsonify({'recipes': recipes})
+
+
+if __name__ == '__main__':
+    app.run(debug=True)
